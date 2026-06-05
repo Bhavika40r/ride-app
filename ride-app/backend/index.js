@@ -18,7 +18,7 @@ mongoose
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.log(err));
 
-app.use(cors());
+  app.use(cors({ origin: "https://ride-8ok0ffk6g-bhavika-sb-projects.vercel.app" }));
 
 // 2. routes 
 app.use(express.json());
@@ -28,12 +28,10 @@ app.use("/api/bookings", bookRideRoutes);
 ////  3. socket connection ----------------------------------
 
 const server = http.createServer(app); // create http server
-const io = new Server(server, {  // attach socket.io
 
-  cors: {
-     origin: "*"
-  }
 
+const io = new Server(server, {
+  cors: { origin: "https://ride-8ok0ffk6g-bhavika-sb-projects.vercel.app" }
 });
 
 /// socket logic 
