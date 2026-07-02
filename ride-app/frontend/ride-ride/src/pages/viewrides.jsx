@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import NavBar from "../components/NavBar";
 import { API_BASE, getAuthHeaders } from "../utils/api";
-
+import LocationInput from "../components/LocationInput";
 export default function SearchRides() {
   const navigate = useNavigate();
 
@@ -73,7 +73,7 @@ export default function SearchRides() {
         </div>
 
         <form className="form" onSubmit={handleSearch}>
-          <input
+          <LocationInput 
             className="input"
             type="text"
             placeholder="From"
@@ -82,7 +82,7 @@ export default function SearchRides() {
             required
           />
 
-          <input
+          <LocationInput
             className="input"
             type="text"
             placeholder="To"

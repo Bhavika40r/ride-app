@@ -8,9 +8,10 @@ export default function NavBar() {
       <Link className="nav-link" to="/post-ride">Post Ride</Link>
       <Link className="nav-link" to="/my-rides">My Rides</Link>
       <Link className="nav-link" to="/my-bookings">Bookings</Link>
-      <Link className="nav-link" to="/chat">
-  Chat
-</Link>
+      <Link className="nav-link" to="/chat"> Chat
+      </Link>
+      <Link className="nav-link" to="/chat">Account</Link>
+ 
     </nav>
   );
 }

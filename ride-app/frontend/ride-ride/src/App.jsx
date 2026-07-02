@@ -9,6 +9,7 @@ import MyRides from "./pages/MyRides";
 import MyBookings from "./pages/MyBookings";
 import RideDetail from "./pages/RideDetail";
 import Chat from "./pages/Chat";
+import LocationInput from "./components/LocationInput";
 function App() {
   return (
     <Routes>

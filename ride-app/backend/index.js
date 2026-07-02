@@ -18,7 +18,9 @@ mongoose
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.log(err));
 
-  app.use(cors({ origin: "https://ride-8ok0ffk6g-bhavika-sb-projects.vercel.app" }));
+   app.use(cors({ origin: ["http://localhost:5173","https://ride-8ok0ffk6g-bhavika-sb-projects.vercel.app"], credentials: true}));
+ 
+
 
 // 2. routes 
 app.use(express.json());
@@ -31,8 +33,15 @@ const server = http.createServer(app); // create http server
 
 
 const io = new Server(server, {
-  cors: { origin: "https://ride-8ok0ffk6g-bhavika-sb-projects.vercel.app" }
-});
+   cors: {
+     origin: [
+       "http://localhost:5173",
+       "https://ride-8ok0ffk6g-bhavika-sb-projects.vercel.app",
+     ],
+     methods: ["GET", "POST"],
+     credentials: true,
+   },
+ });
 
 /// socket logic 
 const users= {};
